@@ -86,11 +86,11 @@ function laptopAndServer() {
   const top = 112;
   const rowH = 224;
   const exits = [
-    ["Artifact mirror", "Fetches and scans OS and language packages"],
-    ["Documentation search", "Queries a pre-built index off the server"],
-    ["Model proxy", "Injects provider API keys outside the server"],
+    ["Package and web proxy", "Logs or allowlists HTTPS; mirrors packages in strict tiers"],
+    ["Documentation search", "Queries a pre-built index off the server for agents"],
+    ["Model proxy", "Injects provider API keys and checks session tokens"],
     ["Tool gateway", "Scopes tracker, wiki and chat operations"],
-    ["Internal DNS", "Resolves internal zones only; no external recursion"],
+    ["Internal DNS", "Resolves internal zones; proxy handles external names"],
     ["Code host", "Accepts pushes only to authorized repositories"],
   ];
   const ew = 304;
@@ -111,9 +111,9 @@ function laptopAndServer() {
     "laptop-server",
     botY + 132,
     "The laptop, the development server and its exits",
-    "The laptop holds an editor window, a browser and an SSH client, with no standing checkout and no long-lived credentials. It connects through single sign-on with a hardware key, a short-lived SSH certificate and one logged bastion to the development server, and the SSH session and the editor's connection carry data in both directions. Engineers inspect live customer records in a separate browser data broker under a temporary grant outside the server. The server holds the working checkout, toolchain, running test services and interactive coding agents; the engineer has sudo inside the VM, with no cloud instance role and outbound traffic denied by default outside the VM. Six external services handle outbound needs: an artifact mirror, hosted documentation search, a model proxy, a tool gateway, internal-only DNS and the code host. Pushing reviewed code to the code host triggers the deployment pipeline, which holds the sole credentials to deploy to production. Logs from the bastion, code host, proxies, gateway and broker are stored off the server, and the open internet is not reachable from the server.",
+    "The laptop holds an editor window, a browser and an SSH client, with no standing checkout and no long-lived credentials. It connects through single sign-on with a hardware key, a short-lived SSH certificate and one logged bastion to the development server, and the SSH session and the editor's connection carry data in both directions. Engineers inspect live customer records in a separate browser data broker under a temporary grant outside the server. The server holds the working checkout, toolchain, running test services and interactive coding agents; the engineer has sudo inside the VM, with no cloud instance role and outbound rules enforced outside the VM. Six mediated exits handle outbound needs: a package and web proxy that logs human HTTPS traffic or enforces allowlists and package mirrors for strict and agent tiers, hosted documentation search for agents, a session-bound model proxy, a tool gateway, internal-only DNS and the code host. Pushing reviewed code to the code host triggers the deployment pipeline, which holds the sole credentials to deploy to production. Logs from the bastion, code host, proxies, gateway and broker are stored off the server, while production networks, peer developer VMs and unapproved hosts are unreachable.",
     "The laptop, the development server and its exits",
-    "Engineers hold root inside the VM, while external services govern what it can reach.",
+    "Engineers hold root inside the VM, while cloud rules block production and govern outbound exits.",
     [
       card(32, top, 250, rowH, "Laptop", ["Editor window", "Browser (web and data broker)", "SSH client (no agent forwarding)", "No standing checkout", "No long-lived credentials"]),
       card(316, top, 236, rowH, "Getting in", ["Single sign-on", "Hardware key, touched", "Short-lived SSH certificate", "One logged bastion"], { fill: C.panel, stroke: C.ink2 }),
@@ -121,17 +121,17 @@ function laptopAndServer() {
       arrow(312, top + 128, 286, top + 128, { stroke: C.ink2 }),
       arrow(556, top + 94, 582, top + 94, { stroke: C.ink2 }),
       arrow(582, top + 128, 556, top + 128, { stroke: C.ink2 }),
-      card(586, top, 382, rowH, "Development server", ["Working checkout and toolchain", "Builds, tests and local test services", "Interactive agents", "Engineer has sudo; no cloud IAM role", "Persistent disk detached from compute", "Outbound traffic denied outside the VM"], { fill: C.blueTint, stroke: C.blue }),
+      card(586, top, 382, rowH, "Development server", ["Working checkout and toolchain", "Builds, tests and local test services", "Interactive agents", "Engineer has sudo; no cloud IAM role", "Persistent disk detached from compute", "Outbound rules enforced outside the VM"], { fill: C.blueTint, stroke: C.blue }),
       t(32, top + rowH + 26, "The SSH session and editor channel carry files in both directions; VS Code can copy updates over SSH.", { size: 14, fill: C.ink2 }),
       t(32, top + rowH + 47, "Live customer records stay in a browser data broker under a temporary grant, outside the server.", { size: 14, fill: C.ink2 }),
-      t(32, exTop - 14, "THE SERVER'S SIX EXITS, EACH ENFORCED OUTSIDE THE VIRTUAL MACHINE", { size: 13, fill: C.ink2, weight: 700 }),
+      t(32, exTop - 14, "SIX MEDIATED EXITS ENFORCED OUTSIDE THE VIRTUAL MACHINE", { size: 13, fill: C.ink2, weight: 700 }),
       exitBoxes,
       arrow(codeHostX, exBottom + 6, codeHostX, botY - 6, { stroke: C.orange }),
       t(codeHostX + 12, exBottom + 42, "Reviewed revision", { size: 13, fill: C.orange, weight: 700 }),
       t(32, botY - 14, "KEPT OFF THE SERVER", { size: 13, fill: C.ink2, weight: 700 }),
       card(32, botY, 304, 108, "Logs", ["Bastion, code host, proxies, tool gateway and data broker"], { fill: C.panel, stroke: C.ink2 }),
       t(348, botY - 14, "NOT REACHABLE", { size: 13, fill: C.ink2, weight: 700 }),
-      card(348, botY, 304, 108, "The open internet", ["Arbitrary hosts and peer developer VMs"], { fill: C.orangeTint, stroke: C.orange, dash: "5 4" }),
+      card(348, botY, 304, 108, "Production and peer VMs", ["Production networks, peer workspaces and unapproved hosts"], { fill: C.orangeTint, stroke: C.orange, dash: "5 4" }),
       t(664, botY - 14, "PIPELINE ONLY", { size: 13, fill: C.ink2, weight: 700 }),
       card(664, botY, 304, 108, "Deployment and production", ["CI pipeline deploys reviewed commits with its own credentials"], { fill: C.orangeTint, stroke: C.orange, dash: "5 4" }),
     ].join("\n"),

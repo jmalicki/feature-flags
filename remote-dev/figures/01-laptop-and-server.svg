@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="850" viewBox="0 0 1000 850" role="img" aria-labelledby="laptop-server-title laptop-server-desc">
   <title id="laptop-server-title">The laptop, the development server and its exits</title>
-  <desc id="laptop-server-desc">The laptop holds an editor window, a browser and an SSH client, with no standing checkout and no long-lived credentials. It connects through single sign-on with a hardware key, a short-lived SSH certificate and one logged bastion to the development server, and the SSH session and the editor's connection carry data in both directions. Engineers inspect live customer records in a separate browser data broker under a temporary grant outside the server. The server holds the working checkout, toolchain, running test services and interactive coding agents; the engineer has sudo inside the VM, with no cloud instance role and outbound traffic denied by default outside the VM. Six external services handle outbound needs: an artifact mirror, hosted documentation search, a model proxy, a tool gateway, internal-only DNS and the code host. Pushing reviewed code to the code host triggers the deployment pipeline, which holds the sole credentials to deploy to production. Logs from the bastion, code host, proxies, gateway and broker are stored off the server, and the open internet is not reachable from the server.</desc>
+  <desc id="laptop-server-desc">The laptop holds an editor window, a browser and an SSH client, with no standing checkout and no long-lived credentials. It connects through single sign-on with a hardware key, a short-lived SSH certificate and one logged bastion to the development server, and the SSH session and the editor's connection carry data in both directions. Engineers inspect live customer records in a separate browser data broker under a temporary grant outside the server. The server holds the working checkout, toolchain, running test services and interactive coding agents; the engineer has sudo inside the VM, with no cloud instance role and outbound rules enforced outside the VM. Six mediated exits handle outbound needs: a package and web proxy that logs human HTTPS traffic or enforces allowlists and package mirrors for strict and agent tiers, hosted documentation search for agents, a session-bound model proxy, a tool gateway, internal-only DNS and the code host. Pushing reviewed code to the code host triggers the deployment pipeline, which holds the sole credentials to deploy to production. Logs from the bastion, code host, proxies, gateway and broker are stored off the server, while production networks, peer developer VMs and unapproved hosts are unreachable.</desc>
   <g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
     <rect x="0" y="0" width="1000" height="850" rx="0" fill="#fcfcfb" stroke="none" stroke-width="1.5"/>
     <text x="32" y="46" font-size="26" fill="#0b0b0b" font-weight="700" text-anchor="start">The laptop, the development server and its exits</text>
-    <text x="32" y="76" font-size="17" fill="#52514e" font-weight="400" text-anchor="start">Engineers hold root inside the VM, while external services govern what it can reach.</text>
+    <text x="32" y="76" font-size="17" fill="#52514e" font-weight="400" text-anchor="start">Engineers hold root inside the VM, while cloud rules block production and govern outbound exits.</text>
     <rect x="32" y="112" width="250" height="224" rx="8" fill="#fcfcfb" stroke="#d9d8d2" stroke-width="1.5"/>
 <text x="46" y="142" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">Laptop</text>
 <text x="46" y="168.1" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Editor window</text>
@@ -31,30 +31,30 @@
 <text x="600" y="214.49999999999997" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Interactive agents</text>
 <text x="600" y="237.69999999999996" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Engineer has sudo; no cloud IAM role</text>
 <text x="600" y="260.9" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Persistent disk detached from compute</text>
-<text x="600" y="284.09999999999997" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Outbound traffic denied outside the VM</text>
+<text x="600" y="284.09999999999997" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Outbound rules enforced outside the VM</text>
 <text x="32" y="362" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">The SSH session and editor channel carry files in both directions; VS Code can copy updates over SSH.</text>
 <text x="32" y="383" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Live customer records stay in a browser data broker under a temporary grant, outside the server.</text>
-<text x="32" y="410" font-size="13" fill="#52514e" font-weight="700" text-anchor="start">THE SERVER'S SIX EXITS, EACH ENFORCED OUTSIDE THE VIRTUAL MACHINE</text>
+<text x="32" y="410" font-size="13" fill="#52514e" font-weight="700" text-anchor="start">SIX MEDIATED EXITS ENFORCED OUTSIDE THE VIRTUAL MACHINE</text>
 <rect x="32" y="424" width="304" height="104" rx="8" fill="#e6f0fb" stroke="#2a78d6" stroke-width="1.5"/>
-<text x="46" y="454" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">Artifact mirror</text>
-<text x="46" y="480.1" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Fetches and scans OS and language</text>
-<text x="46" y="498.3" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">packages</text>
+<text x="46" y="454" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">Package and web proxy</text>
+<text x="46" y="480.1" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Logs or allowlists HTTPS; mirrors</text>
+<text x="46" y="498.3" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">packages in strict tiers</text>
 <rect x="348" y="424" width="304" height="104" rx="8" fill="#e6f0fb" stroke="#2a78d6" stroke-width="1.5"/>
 <text x="362" y="454" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">Documentation search</text>
 <text x="362" y="480.1" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Queries a pre-built index off the</text>
-<text x="362" y="498.3" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">server</text>
+<text x="362" y="498.3" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">server for agents</text>
 <rect x="664" y="424" width="304" height="104" rx="8" fill="#e6f0fb" stroke="#2a78d6" stroke-width="1.5"/>
 <text x="678" y="454" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">Model proxy</text>
-<text x="678" y="480.1" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Injects provider API keys outside the</text>
-<text x="678" y="498.3" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">server</text>
+<text x="678" y="480.1" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Injects provider API keys and checks</text>
+<text x="678" y="498.3" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">session tokens</text>
 <rect x="32" y="540" width="304" height="104" rx="8" fill="#e6f0fb" stroke="#2a78d6" stroke-width="1.5"/>
 <text x="46" y="570" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">Tool gateway</text>
 <text x="46" y="596.1" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Scopes tracker, wiki and chat</text>
 <text x="46" y="614.3000000000001" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">operations</text>
 <rect x="348" y="540" width="304" height="104" rx="8" fill="#e6f0fb" stroke="#2a78d6" stroke-width="1.5"/>
 <text x="362" y="570" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">Internal DNS</text>
-<text x="362" y="596.1" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Resolves internal zones only; no</text>
-<text x="362" y="614.3000000000001" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">external recursion</text>
+<text x="362" y="596.1" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Resolves internal zones; proxy</text>
+<text x="362" y="614.3000000000001" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">handles external names</text>
 <rect x="664" y="540" width="304" height="104" rx="8" fill="#e6f0fb" stroke="#2a78d6" stroke-width="1.5"/>
 <text x="678" y="570" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">Code host</text>
 <text x="678" y="596.1" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Accepts pushes only to authorized</text>
@@ -68,9 +68,9 @@
 <text x="46" y="792.3000000000001" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">gateway and data broker</text>
 <text x="348" y="704" font-size="13" fill="#52514e" font-weight="700" text-anchor="start">NOT REACHABLE</text>
 <rect x="348" y="718" width="304" height="108" rx="8" fill="#fdece5" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
-<text x="362" y="748" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">The open internet</text>
-<text x="362" y="774.1" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Arbitrary hosts and peer developer</text>
-<text x="362" y="792.3000000000001" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">VMs</text>
+<text x="362" y="748" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">Production and peer VMs</text>
+<text x="362" y="774.1" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Production networks, peer workspaces</text>
+<text x="362" y="792.3000000000001" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">and unapproved hosts</text>
 <text x="664" y="704" font-size="13" fill="#52514e" font-weight="700" text-anchor="start">PIPELINE ONLY</text>
 <rect x="664" y="718" width="304" height="108" rx="8" fill="#fdece5" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
 <text x="678" y="748" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">Deployment and production</text>

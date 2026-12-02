@@ -4,8 +4,8 @@ This essay explains how engineering organizations move backend development off l
 
 ## Reading
 
-- [Essay](essay.md) (21 minute read): why peer organizations keep backend checkouts on Linux virtual machines, when local setups remain simpler, and how to design SSH access, network exits, data brokers, agent isolation and an initial pilot.
-- [Appendix](appendix.md) (12 minute read): published machine sizes, egress channels, source and personal-data controls, threat comparisons, Google's end-to-end access path and evidence strength by claim.
+- [Essay](essay.md) (22 minute read): why peer organizations keep backend checkouts on Linux virtual machines, when local setups remain simpler, and how to design SSH access, network exits, data brokers, agent isolation and an initial pilot.
+- [Appendix](appendix.md) (13 minute read): published machine sizes, egress channels, source and personal-data controls, threat comparisons, Google's end-to-end access path and evidence strength by claim.
 
 ## Sources and contributor notes
 
