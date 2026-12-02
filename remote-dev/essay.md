@@ -2,6 +2,8 @@
 
 *Why backend teams at scale keep checkouts and builds on Linux servers over SSH, and how that boundary governs coding agents and sensitive data.*
 
+21 minute read · [Appendix](appendix.md)
+
 Across most large software organizations that have published their engineering setups, backend developers do not keep source checkouts or run test stacks on their laptops. Their working tree, compiler toolchain and local services live on a Linux machine in a data center, while the editor runs on the laptop over SSH ([published fleets in the appendix](appendix.md#machine-sizes-seen-in-public)). Smaller teams sensibly stayed on laptops whenever fast laptop chips built a self-contained repository in a couple of minutes without cloud bills or platform upkeep. Growing backend teams hit limits once broad checkouts and tokens sit beside browsers and third-party extensions on laptops. Parallel coding agents also exhaust laptop memory and pause when a machine sleeps, so running them safely and continuously requires a host whose outbound network rules sit outside the workspace.
 
 The setup rests on standard Unix infrastructure rather than specialized tooling. Engineers connect from their normal laptop editor over SSH through a single logged bastion host to a per-engineer Linux virtual machine. Outside that virtual machine, a **tool gateway** mediates calls from server tools and agents to internal systems such as issue trackers and wikis. A **data broker** separately authorizes and logs time-limited human queries when an incident requires inspecting production records.

@@ -2,6 +2,8 @@
 
 *Reference tables for [Moving development off the laptop](essay.md).*
 
+12 minute read · [Essay](essay.md)
+
 ## Contents
 
 *Moving development off the laptop:* [Essay](essay.md) · [Appendix](appendix.md)
