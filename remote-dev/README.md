@@ -1,15 +1,16 @@
 # Moving development off the laptop
 
-When a developer opens an editor on a laptop, the checkout, compiler and debugger can all be running on a Linux server. The essay follows an engineer through that working day and asks what access the same server should give a coding agent.
+This essay explains how engineering organizations move backend development off laptops onto Linux servers over SSH, and how the server's external network boundary governs coding agents and sensitive data.
 
 ## Reading
 
-- [The essay](essay.md) follows the work from editing and testing through code review. It covers access to internal services and customer data, and what it takes to operate the servers.
-- [The appendix](appendix.md) collects machine specifications, routes by which information can leave a workspace, and the evidence behind the recommendations.
+- [Essay](essay.md): why peer organizations keep backend checkouts on Linux virtual machines, when local setups remain simpler, and how to design SSH access, network exits, data brokers, agent isolation and an initial pilot.
+- [Appendix](appendix.md): published machine sizes, egress channels, source and personal-data controls, threat comparisons, Google's end-to-end access path and evidence strength by claim.
 
 ## Sources and contributor notes
 
-- The [development history notes](research/history_deep_dive.md) draw on debugging notes, support threads, personal posts and talks, with priority given to 2005–2015.
-- The [source code and personal data notes](research/data_loss_deep_dive.md) document incidents, controls in use and questions about their limits.
-- The original evidence ledgers cover [development servers](research/ledger_a_server.md), [access, data and agents](research/ledger_b_access_data_agents.md), and [failures, staffing and adoption](research/ledger_c_failures_staffing_transition.md). They record how each source was checked. The [scoping notes](research_notes/Remote%20development%20machines%20at%20scale/) include leads from the initial search.
-- The [essay style guide](STYLE.md) gives the rules for using this evidence. To rebuild the [figures](figures/), run `node remote-dev/figures/build.mjs` from the repository root.
+- [STYLE.md](STYLE.md): register, structure and evidence rules for this essay, extending the [book style guide](../STYLE.md).
+- [Development history notes](research/history_deep_dive.md): debugging diaries, support threads, personal posts and talks on remote development workflows from 2005–2015.
+- [Source code and personal data notes](research/data_loss_deep_dive.md): breach postmortems, regulatory decisions, deployed controls and open limits.
+- Evidence ledgers covering [development servers](research/ledger_a_server.md), [access, data and agents](research/ledger_b_access_data_agents.md) and [failures, staffing and adoption](research/ledger_c_failures_staffing_transition.md), alongside the initial [scoping notes](research_notes/Remote%20development%20machines%20at%20scale/).
+- [figures/](figures/): three SVG diagrams generated deterministically by running `node remote-dev/figures/build.mjs` from the repository root.

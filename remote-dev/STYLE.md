@@ -2,6 +2,16 @@
 
 This essay follows the [style guide of the book in this repository](../STYLE.md) in register, the list of rejected sentence patterns, the opening, the relevance test, figures, sections and sentences, and the review process. The rules below replace or add to that guide for this essay only.
 
+## Register and section structure
+
+- Model the prose on Martin Kleppmann (*Designing Data-Intensive Applications*): formal third-person, plain, technical, specific, confident. American spelling. No contractions outside quotations, and no first-person ("I") or chatty second-person ("you") in the prose. Imperatives are welcome for concrete design and operational steps.
+- Present remote Linux servers over SSH as settled, everyday plumbing across published backend engineering organizations rather than a novel technical invention, and do not argue a historical chronology. Acknowledge fairly why smaller teams stayed on laptops when local builds were fast and self-contained, without talking down.
+- Reason from the mechanism before naming companies. Order paragraphs inside each section as a causal chain: start with the concrete technical problem or why the simpler shortcut fails, explain the mechanism that addresses it, and then state where that mechanism breaks down. Unpack each step clearly so a reader who does not already share the conclusion follows the logic without compressed shorthand.
+- Never open a paragraph on a truism, topic label or transitional generality ("The performance case depends on…", "Each check answers a different question", "Machine time is easier to price", "Google's BeyondCorp goes further"), and avoid strings of paragraphs that open with `-ing` gerund subjects. Start directly on a concrete actor, constraint, mechanism or measurement.
+- Keep sentence length averaging roughly 20–24 words with natural variation and a hard ceiling around 42 words. Use ordinary turns ("but", "although", "when", "if", "because", "so") and full stops instead of welding multiple claims together with semicolons, colons, ", while", ", and" or trailing participial clauses. Never close a paragraph on a list of three.
+- Prune company roll-calls and empty quotations. Never line up three or four company posts merely to show that a practice is common, and never quote boilerplate. State the practice in plain words and cite only the company, study or incident that supplies a specific measurement, an architectural detail or a non-obvious failure mode.
+- Sources are inline Markdown links on the phrase they support, wherever they sit naturally in the sentence. Never park detached citation bundles at the end of a paragraph or parenthetical link labels such as `(first, second)`. Only where inline links would break the flow of a worked sequence or figure, collect them in a collapsible "Sources" block (`<details>`) immediately after the passage.
+
 ## Thesis and scope
 
 The essay argues that an organization should do development on Linux servers that engineers reach by ssh, with the editor on the desktop, and should run AI coding agents on those servers with access to internal tools through a gateway, to public code and documentation through a narrow read path, and to data only through a broker. Every section serves that argument.
