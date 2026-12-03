@@ -26,8 +26,9 @@ const box = (x, y, w, h, { fill = C.panel, stroke = "none", r = 8, sw = 1.5, das
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
 const t = (x, y, s, { size = 18, fill = C.ink, weight = 400, anchor = "start" } = {}) =>
   `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" font-weight="${weight}" text-anchor="${anchor}">${esc(s)}</text>`;
-const wrap = (s, width, size) => {
-  const max = Math.max(8, Math.floor(width / (size * 0.53)));
+const wrap = (s, width, size, weight = 400) => {
+  const charFactor = weight >= 700 ? 0.58 : 0.53;
+  const max = Math.max(8, Math.floor(width / (size * charFactor)));
   const out = [];
   let cur = "";
   for (const word of String(s).split(" ")) {
@@ -40,8 +41,8 @@ const wrap = (s, width, size) => {
   return out;
 };
 const para = (x, y, s, width, { size = 16, fill = C.ink2, weight = 400, anchor = "start", gap = 1.3 } = {}) =>
-  wrap(s, width, size).map((l, i) => t(x, y + i * size * gap, l, { size, fill, weight, anchor })).join("\n");
-const paraHeight = (s, width, size = 16, gap = 1.3) => wrap(s, width, size).length * size * gap;
+  wrap(s, width, size, weight).map((l, i) => t(x, y + i * size * gap, l, { size, fill, weight, anchor })).join("\n");
+const paraHeight = (s, width, size = 16, gap = 1.3, weight = 400) => wrap(s, width, size, weight).length * size * gap;
 const ln = (x1, y1, x2, y2, { stroke = C.muted, sw = 2, dash = "" } = {}) =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
 const arrow = (x1, y1, x2, y2, { stroke = C.muted, sw = 2, dash = "" } = {}) => {
@@ -50,7 +51,6 @@ const arrow = (x1, y1, x2, y2, { stroke = C.muted, sw = 2, dash = "" } = {}) => 
   const p = (da) => `${(x2 - h * Math.cos(a + da)).toFixed(1)} ${(y2 - h * Math.sin(a + da)).toFixed(1)}`;
   return `${ln(x1, y1, x2, y2, { stroke, sw, dash })}<path d="M ${p(0.45)} L ${x2} ${y2} L ${p(-0.45)}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
 };
-const dot = (x, y, r = 6, fill = C.blue) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${C.surface}" stroke-width="2"/>`;
 
 const frame = (id, h, title, desc, heading, sub, body, note) => `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${h}" viewBox="0 0 ${W} ${h}" role="img" aria-labelledby="${id}-title ${id}-desc">
@@ -66,121 +66,74 @@ const frame = (id, h, title, desc, heading, sub, body, note) => `<?xml version="
 </svg>
 `;
 
-// A titled box with a bulleted list of short lines.
+// A titled box with short lines and an overflow guard.
 const card = (x, y, w, h, title, lines, { fill = C.surface, stroke = C.line, dash = "", titleFill = C.ink } = {}) => {
   let yy = y + 30;
   const out = [box(x, y, w, h, { fill, stroke, dash }), para(x + 14, yy, title, w - 28, { size: 17, fill: titleFill, weight: 700 })];
-  yy += paraHeight(title, w - 28, 17) + 4;
+  yy += paraHeight(title, w - 28, 17, 1.3, 700) + 4;
   for (const l of lines) {
     out.push(para(x + 14, yy, l, w - 28, { size: 14 }));
     yy += paraHeight(l, w - 28, 14) + 5;
+  }
+  const bottomLimit = y + h + 2;
+  if (yy > bottomLimit) {
+    throw new Error(`Card overflow in "${title}": content reached ${yy.toFixed(1)} vs bottom ${bottomLimit}`);
   }
   return out.join("\n");
 };
 
 function laptopAndServer() {
   const top = 112;
-  const rowH = 214;
+  const rowH = 224;
   const exits = [
-    ["Package proxy", "Fetches packages and public source itself"],
-    ["Hosted search and fetch tool", "Public pages for agents; queries logged"],
-    ["Gateway", "Wiki, tracker, chat, code search; holds the credentials"],
-    ["Broker", "Read-only, sanitized replica; a login each; grants expire"],
-    ["Model endpoint", "Through a proxy that holds the key"],
-    ["Editor downloads", "Server component and approved extensions"],
-    ["Own code host", "Pushes only to the organization's own host"],
-    ["Build and deployment pipeline", "The only route to production"],
+    ["Package and web proxy", "Logs or allowlists HTTPS; mirrors packages in strict tiers"],
+    ["Documentation search", "Queries a pre-built index off the server for agents"],
+    ["Model proxy", "Injects provider API keys and checks session tokens"],
+    ["Tool gateway", "Scopes tracker, wiki and chat operations"],
+    ["Internal DNS", "Resolves internal zones; proxy handles external names"],
+    ["Code host", "Accepts pushes only to authorized repositories"],
   ];
-  const ew = 225;
-  const eh = 118;
+  const ew = 304;
+  const eh = 104;
   const eg = 12;
-  const exTop = top + rowH + 92;
+  const exTop = top + rowH + 88;
   const exitBoxes = exits
     .map(([a, b], i) => {
-      const x = 32 + (i % 4) * (ew + eg);
-      const y = exTop + Math.floor(i / 4) * (eh + eg);
+      const x = 32 + (i % 3) * (ew + eg);
+      const y = exTop + Math.floor(i / 3) * (eh + eg);
       return card(x, y, ew, eh, a, [b], { fill: C.blueTint, stroke: C.blue });
     })
     .join("\n");
   const exBottom = exTop + 2 * eh + eg;
-  const botY = exBottom + 64;
-  const pipeX = 32 + 3 * (ew + eg) + ew / 2;
+  const botY = exBottom + 74;
+  const codeHostX = 32 + 2 * (ew + eg) + ew / 2;
   return frame(
     "laptop-server",
-    botY + 120,
+    botY + 132,
     "The laptop, the development server and its exits",
-    "The laptop holds an editor window, a browser and an ssh client, with no checkout and no long-lived credentials. It connects through single sign-on with a hardware key, a short-lived ssh certificate and one logged bastion to the development server, and the ssh session and the editor's connection run in both directions. The server holds the only checkout, the toolchain, running services and attended agents, and the engineer has root. The server has eight exits: a package proxy, a hosted search and fetch tool, a gateway, a broker, the model endpoint, the editor's downloads, the organization's own code host, and the build and deployment pipeline. Production is reached only by a reviewed change through the pipeline. The open internet is not reachable from the server. Logs are kept off the server.",
+    "The laptop holds an editor window, a browser and an SSH client, with no standing checkout and no long-lived credentials. It connects through single sign-on with a hardware key, a short-lived SSH certificate and one logged bastion to the development server, and the SSH session and the editor's connection carry data in both directions. Engineers inspect live customer records in a separate browser data broker under a temporary grant outside the server. The server holds the working checkout, toolchain, running test services and interactive coding agents; the engineer has sudo inside the VM, with no cloud instance role and outbound rules enforced outside the VM. Six mediated exits handle outbound needs: a package and web proxy that logs human HTTPS traffic or enforces allowlists and package mirrors for strict and agent tiers, hosted documentation search for agents, a session-bound model proxy, a tool gateway, internal-only DNS and the code host. Pushing reviewed code to the code host triggers the deployment pipeline, which holds the sole credentials to deploy to production. Logs from the bastion, code host, proxies, gateway and broker are stored off the server, while production networks, peer developer VMs and unapproved hosts are unreachable.",
     "The laptop, the development server and its exits",
-    "The engineer has root on the server; the boundary around it does the restricting.",
+    "Engineers hold root inside the VM, while cloud rules block production and govern outbound exits.",
     [
-      card(32, top, 250, rowH, "Laptop", ["Editor window", "Browser, open to the web", "ssh client", "No checkout", "No long-lived credentials"]),
-      card(316, top, 236, rowH, "Getting in", ["Single sign-on", "Hardware key, touched", "Short-lived ssh certificate", "One logged bastion"], { fill: C.panel, stroke: C.ink2 }),
-      arrow(286, top + 90, 312, top + 90, { stroke: C.ink2 }),
-      arrow(312, top + 124, 286, top + 124, { stroke: C.ink2 }),
-      arrow(556, top + 90, 582, top + 90, { stroke: C.ink2 }),
-      arrow(582, top + 124, 556, top + 124, { stroke: C.ink2 }),
-      card(586, top, 382, rowH, "Development server", ["The only checkout, and the toolchain", "Builds, tests, running services", "Attended agents", "Engineer has root", "Disk on a volume that outlives the machine", "Outbound traffic denied by default, enforced outside the machine"], { fill: C.blueTint, stroke: C.blue }),
-      t(32, top + rowH + 26, "The ssh session and the editor's connection carry data in both directions.", { size: 14, fill: C.ink2 }),
-      t(32, exTop - 14, "THE SERVER'S EIGHT EXITS, EACH THROUGH A SERVICE THE ENGINEER DOES NOT ADMINISTER", { size: 13, fill: C.ink2, weight: 700 }),
+      card(32, top, 250, rowH, "Laptop", ["Editor window", "Browser (web and data broker)", "SSH client (no agent forwarding)", "No standing checkout", "No long-lived credentials"]),
+      card(316, top, 236, rowH, "Getting in", ["Single sign-on", "Hardware key, touched", "Short-lived SSH certificate", "One logged bastion"], { fill: C.panel, stroke: C.ink2 }),
+      arrow(286, top + 94, 312, top + 94, { stroke: C.ink2 }),
+      arrow(312, top + 128, 286, top + 128, { stroke: C.ink2 }),
+      arrow(556, top + 94, 582, top + 94, { stroke: C.ink2 }),
+      arrow(582, top + 128, 556, top + 128, { stroke: C.ink2 }),
+      card(586, top, 382, rowH, "Development server", ["Working checkout and toolchain", "Builds, tests and local test services", "Interactive agents", "Engineer has sudo; no cloud IAM role", "Persistent disk detached from compute", "Outbound rules enforced outside the VM"], { fill: C.blueTint, stroke: C.blue }),
+      t(32, top + rowH + 26, "The SSH session and editor channel carry files in both directions; VS Code can copy updates over SSH.", { size: 14, fill: C.ink2 }),
+      t(32, top + rowH + 47, "Live customer records stay in a browser data broker under a temporary grant, outside the server.", { size: 14, fill: C.ink2 }),
+      t(32, exTop - 14, "SIX MEDIATED EXITS ENFORCED OUTSIDE THE VIRTUAL MACHINE", { size: 13, fill: C.ink2, weight: 700 }),
       exitBoxes,
-      arrow(pipeX, exBottom + 4, pipeX, botY - 34, { stroke: C.orange }),
+      arrow(codeHostX, exBottom + 6, codeHostX, botY - 6, { stroke: C.orange }),
+      t(codeHostX + 12, exBottom + 42, "Reviewed revision", { size: 13, fill: C.orange, weight: 700 }),
       t(32, botY - 14, "KEPT OFF THE SERVER", { size: 13, fill: C.ink2, weight: 700 }),
-      card(32, botY, 304, 96, "Logs", ["From the bastion, the proxy, the gateway and the broker"], { fill: C.panel, stroke: C.ink2 }),
+      card(32, botY, 304, 108, "Logs", ["Bastion, code host, proxies, tool gateway and data broker"], { fill: C.panel, stroke: C.ink2 }),
       t(348, botY - 14, "NOT REACHABLE", { size: 13, fill: C.ink2, weight: 700 }),
-      card(348, botY, 304, 96, "The open internet", ["Arbitrary destinations, in either direction"], { fill: C.orangeTint, stroke: C.orange, dash: "5 4" }),
-      t(664, botY - 14, "REACHED ONLY THROUGH THE PIPELINE", { size: 13, fill: C.ink2, weight: 700 }),
-      card(664, botY, 304, 96, "Production", ["By a reviewed change; no production credentials on the server"], { fill: C.orangeTint, stroke: C.orange, dash: "5 4" }),
-    ].join("\n"),
-    "",
-  );
-}
-
-function timeline() {
-  const rows = [
-    ["2008", "Google builds with remote caching and remote execution", 0],
-    ["about 2013", "Google's web editor, Cider, begins", 0],
-    ["2016", "Most Google developers work through a cloud-backed checkout; its virtual desktops begin moving to Google Cloud", 0],
-    ["2017", "Cloudtop is available to Google employees (press report)", 0],
-    ["May 2019", "Microsoft announces remote development over ssh for VS Code", 1],
-    ["Nov 2019", "Facebook makes VS Code its default editor, on reserved development servers", 0],
-    ["2020", "Slack edits on the laptop and syncs to a server", 2],
-    ["Aug 2021", "GitHub moves development of github.com to Codespaces", 0],
-    ["Oct 2021 to Jan 2022", "Slack's remote development: general availability, then over 90% of its engineers", 0],
-    ["2022", "Stripe still syncs from the laptop; remote editing is in early beta", 2],
-    ["2022", "Uber reports over 60% adoption; Meta describes on-demand development servers", 0],
-    ["2023", "Google plans to make Cloudtop the default desktop (press report); a majority of Meta developers use on-demand containers", 0],
-    ["Feb 2024", "Discord completes the move of its backend development", 0],
-    ["Aug 2024", "A Stripe engineer writes that code is off laptops in many cases", 0],
-    ["2026", "Stripe: most human-written code is produced over ssh on a devbox, and its coding agents run on devboxes", 1],
-  ];
-  const x = 236;
-  let y = 126;
-  const out = [];
-  const ys = [];
-  for (const [when, what, kind] of rows) {
-    const h = Math.max(paraHeight(what, 700, 16), 20);
-    ys.push(y);
-    out.push(t(x - 22, y + 5, when, { size: 15, fill: C.ink, weight: 700, anchor: "end" }));
-    out.push(dot(x, y, 7, kind === 2 ? C.orange : kind === 1 ? C.blue : C.ink2));
-    out.push(para(x + 22, y + 5, what, 700, { size: 16, fill: C.ink }));
-    y += h + 20;
-  }
-  const lineEl = ln(x, ys[0], x, ys[ys.length - 1], { stroke: C.line, sw: 3 });
-  const ly = y + 6;
-  return frame(
-    "timeline",
-    ly + 56,
-    "From Google's remote builds to agents on development servers",
-    "A timeline of 15 dated events from 2008 to 2026 in the move of development from laptops to remote machines, at Google, Meta, Microsoft, Stripe, Slack, GitHub, Uber and Discord, from company publications, press reports and one former engineer's history.",
-    "From remote builds to agents on development servers",
-    "Dated events from company publications, press reports and one former engineer's history.",
-    [
-      lineEl,
-      out.join("\n"),
-      dot(40, ly, 7, C.blue),
-      t(56, ly + 5, "Turning points", { size: 14, fill: C.ink2 }),
-      dot(196, ly, 7, C.orange),
-      t(212, ly + 5, "Code synced from the laptop, a design Slack and Stripe later gave up", { size: 14, fill: C.ink2 }),
+      card(348, botY, 304, 108, "Production and peer VMs", ["Production networks, peer workspaces and unapproved hosts"], { fill: C.orangeTint, stroke: C.orange, dash: "5 4" }),
+      t(664, botY - 14, "PIPELINE ONLY", { size: 13, fill: C.ink2, weight: 700 }),
+      card(664, botY, 304, 108, "Deployment and production", ["CI pipeline deploys reviewed commits with its own credentials"], { fill: C.orangeTint, stroke: C.orange, dash: "5 4" }),
     ].join("\n"),
     "",
   );
@@ -189,10 +142,10 @@ function timeline() {
 function accessLevels() {
   const steps = [
     ["1", "Sign-on with a hardware key", "Single sign-on and a key that must be touched", "Phished passwords and approved phone prompts", "Google; New York's financial regulator"],
-    ["2", "Short-lived ssh certificates", "Issued after sign-on, short-lived", "Long-lived keys on laptops", "Meta (production, 2016); Netflix"],
-    ["3", "One logged bastion", "The only way in to every server", "Unlogged connections and side entrances", "Meta (production, 2016); US guidance"],
+    ["2", "Short-lived SSH certificates", "Issued after sign-on, short-lived", "Long-lived keys on laptops", "Meta (production, 2016)"],
+    ["3", "One logged bastion", "The only way in to every server", "Unlogged connections and side entrances", "Meta (production, 2016)"],
     ["4", "Device certificate", "The laptop proves it is a managed one", "Sign-in from an unknown machine", "Google"],
-    ["5", "Full BeyondCorp", "Inventory, computed trust tiers, every request authorized", "Trust based on network location; unpatched devices", "Google alone"],
+    ["5", "Full BeyondCorp", "Inventory, computed trust tiers, every request authorized", "Trust based on network location; unpatched devices", "Google"],
   ];
   const w = 178;
   const gap = 12;
@@ -206,8 +159,8 @@ function accessLevels() {
       const out = [box(x, y, w, h, { fill: rec ? C.blueTint : C.panel, stroke: rec ? C.blue : C.ink2, dash: i === 4 ? "5 4" : "" }), t(x + 14, y + 30, `Level ${n}`, { size: 13, fill: C.muted, weight: 700 })];
       let yy = y + 54;
       out.push(para(x + 14, yy, name, w - 28, { size: 17, fill: C.ink, weight: 700 }));
-      yy += paraHeight(name, w - 28, 17) + 14;
-      for (const [label, text] of [["ADDS", adds], ["ANSWERS", stops], ["PUBLISHED BY", who]]) {
+      yy += paraHeight(name, w - 28, 17, 1.3, 700) + 14;
+      for (const [label, text] of [["ADDS", adds], ["ANSWERS", stops], ["SOURCE", who]]) {
         out.push(t(x + 14, yy, label, { size: 12, fill: C.muted, weight: 700 }));
         out.push(para(x + 14, yy + 20, text, w - 28, { size: 14 }));
         yy += 20 + paraHeight(text, w - 28, 14) + 14;
@@ -221,9 +174,9 @@ function accessLevels() {
     "access",
     730,
     "Five levels of access control",
-    "Five levels of access control, each adding to the one before. Level 1: single sign-on with a hardware security key that must be touched. Level 2: short-lived ssh certificates issued after sign-on. Level 3: one logged bastion as the only way in. Level 4: a device certificate checked along with the user. Level 5: full BeyondCorp, with a device inventory, computed trust tiers and authorization on every request. Levels 1 to 3 are the recommended start, level 4 is added where laptops are already managed, and level 5 is the far end of the range. No level answers code already running on the laptop.",
+    "Five levels of access control, each adding to the one before. Level 1: single sign-on with a hardware security key that must be touched. Level 2: short-lived SSH certificates issued after sign-on. Level 3: one logged bastion as the only way in. Level 4: a device certificate checked along with the user. Level 5: full BeyondCorp, with a device inventory, computed trust tiers and authorization on every request. Levels 1 to 3 are the recommended start, Level 4 is added where laptops are already managed, and Level 5 is the far end of the range. Code running on the laptop can still use an open session.",
     "Five levels of access control",
-    "Each level adds to the one before. None answers code already running on the laptop.",
+    "Each level adds an entry check, though malware on the laptop can still use an open session.",
     [
       body,
       ln(32, 646, 32 + 3 * w + 2 * gap, 646, { stroke: C.blue, sw: 3 }),
@@ -238,74 +191,32 @@ function accessLevels() {
 }
 
 function stagedPath() {
-  const phases = [
-    [
-      "PHASE ONE",
-      "One engineer can run it",
-      [
-        ["One application that runs on one machine", "Slack; Instacart (its builder)"],
-        ["A hosted product or plain virtual machines, with a maintained image", "Slack and Instacart built; Discord bought"],
-        ["ssh behind single sign-on with a hardware key", "Google"],
-        ["Outbound traffic denied; a package proxy; no production credentials or real personal data", "DZ BANK (co-written with its vendor); DekaBank (vendor case study); Stripe"],
-        ["Volunteers first, then the default for that application", "Slack, Discord, GitHub"],
-        ["A stop outside working hours", "Instacart (its builder)"],
-        ["A date for the end of local development on that application", "Discord (backend work)"],
-      ],
-    ],
-    [
-      "PHASE TWO",
-      "Needs more than one engineer",
-      [
-        ["Short-lived ssh certificates and one logged bastion", "Meta (production, 2016); Netflix; US guidance"],
-        ["A gateway for internal tools", "Uber, Stripe, Cloudflare"],
-        ["Attended agents on the engineer's own server", "Five engineers; Jane Street (location unstated)"],
-        ["A hosted search and fetch tool", "Vendor documentation only"],
-      ],
-    ],
-    [
-      "PHASE THREE",
-      "Data, and unattended agents",
-      [
-        ["A broker for data", "GitLab; Envoy"],
-        ["Unattended agents on their own servers, with their own identities", "Stripe's devboxes; LinkedIn's identities; Ramp's sandboxes"],
-        ["Pools of pre-warmed machines", "Slack, Stripe, GitHub, LinkedIn"],
-      ],
-    ],
-  ];
-  const w = 300;
-  const gx = 18;
-  const top = 112;
-  const out = [];
-  let maxY = 0;
-  phases.forEach(([name, sub, steps], c) => {
-    const x = 32 + c * (w + gx);
-    out.push(t(x, top + 4, name, { size: 13, fill: c === 0 ? C.blue : C.ink2, weight: 700 }));
-    out.push(t(x, top + 26, sub, { size: 15, fill: C.ink2 }));
-    let y = top + 44;
-    steps.forEach(([what, who], i) => {
-      const hw = paraHeight(what, w - 28, 15);
-      const hh = paraHeight(who, w - 28, 13);
-      const h = 18 + hw + 6 + hh + 8;
-      out.push(box(x, y, w, h, { fill: c === 0 ? C.blueTint : C.surface, stroke: c === 0 ? C.blue : C.line }));
-      out.push(para(x + 14, y + 26, what, w - 28, { size: 15, fill: C.ink, weight: 700 }));
-      out.push(para(x + 14, y + 26 + hw + 4, who, w - 28, { size: 13 }));
-      y += h + 10;
-    });
-    maxY = Math.max(maxY, y);
-  });
-  const by = maxY + 14;
+  const y = 114;
+  const w = 284;
+  const h = 252;
   return frame(
     "staged-path",
-    by + 78,
-    "A staged path to development servers, in three phases",
-    "A staged path in three columns, one for each phase, with the public account behind each step. Phase one, which one engineer can run: one application that runs on one machine (Slack; Instacart, by its builder); a hosted product or plain virtual machines with a maintained image (Slack and Instacart built; Discord bought); ssh behind single sign-on with a hardware key (Google); outbound traffic denied, a package proxy, and no production credentials or real personal data (DZ BANK, co-written with its vendor; DekaBank, a vendor case study; Stripe); volunteers first, then the default for that application (Slack, Discord, GitHub); a stop outside working hours (Instacart, by its builder); a date for the end of local development on that application (Discord, for backend work). Phase two: short-lived ssh certificates and one logged bastion (Meta for production in 2016; Netflix; US guidance); a gateway for internal tools (Uber, Stripe, Cloudflare); attended agents on the engineer's own server (five engineers; Jane Street, location unstated); a hosted search and fetch tool (vendor documentation only). Phase three: a broker for data (GitLab; Envoy); unattended agents on their own servers with their own identities (Stripe's devboxes; LinkedIn's identities; Ramp's sandboxes); pools of pre-warmed machines (Slack, Stripe, GitHub, LinkedIn). Slack formed a team of two in early 2021, released a prototype in August 2021 and had over 90% of its engineers switched by the end of January 2022.",
-    "A staged path to development servers",
-    "Three phases; each step names a public account of an organization taking it.",
+    394,
+    "From one application to unattended agents",
+    "Log sign-ins and SSH connections from the first day of the pilot. Compare edit-to-test times and support hours with laptops, test editors from the farthest location, and time an operator-mounted snapshot recovery of an uncommitted fix before choosing the application default. Start with interactive agents on scoped VMs and log tool calls, then run unattended jobs on dedicated VMs with external branch publication and separate human review.",
+    "From one application to unattended agents",
+    "A staged rollout for moving an initial backend application onto development servers.",
     [
-      out.join("\n"),
-      ln(32, by, 968, by, { stroke: C.muted, sw: 1.5 }),
-      t(32, by + 24, "Slack: a team of two formed in early 2021, a prototype in August 2021, over 90% of its engineers by the end of January 2022.", { size: 14, fill: C.ink2 }),
-      t(32, by + 46, "No single company describes all of these steps in this order.", { size: 14, fill: C.ink2 }),
+      card(32, y, w, h, "Pilot one application", [
+        "Volunteers ship a backlog change from a network-restricted Linux VM.",
+        "Log sign-ins and SSH connections from the first day.",
+      ], { fill: C.blueTint, stroke: C.blue }),
+      arrow(322, y + h / 2, 351, y + h / 2, { stroke: C.ink2 }),
+      card(358, y, w, h, "Choose the application default", [
+        "Compare edit-to-test times and support hours against laptops.",
+        "Test editors from the location farthest from the server region.",
+        "Time operator-mounted snapshot recovery of an uncommitted fix.",
+      ]),
+      arrow(648, y + h / 2, 677, y + h / 2, { stroke: C.ink2 }),
+      card(684, y, w, h, "Add agents when ready", [
+        "Start with interactive agents on scoped VMs and log tool calls.",
+        "Run unattended jobs on dedicated VMs with external publication and review.",
+      ]),
     ].join("\n"),
     "",
   );
@@ -313,7 +224,6 @@ function stagedPath() {
 
 const figures = {
   "01-laptop-and-server.svg": laptopAndServer(),
-  "02-timeline.svg": timeline(),
   "03-access-levels.svg": accessLevels(),
   "04-staged-path.svg": stagedPath(),
 };

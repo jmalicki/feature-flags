@@ -1,91 +1,81 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="850" viewBox="0 0 1000 850" role="img" aria-labelledby="laptop-server-title laptop-server-desc">
   <title id="laptop-server-title">The laptop, the development server and its exits</title>
-  <desc id="laptop-server-desc">The laptop holds an editor window, a browser and an ssh client, with no checkout and no long-lived credentials. It connects through single sign-on with a hardware key, a short-lived ssh certificate and one logged bastion to the development server, and the ssh session and the editor's connection run in both directions. The server holds the only checkout, the toolchain, running services and attended agents, and the engineer has root. The server has eight exits: a package proxy, a hosted search and fetch tool, a gateway, a broker, the model endpoint, the editor's downloads, the organization's own code host, and the build and deployment pipeline. Production is reached only by a reviewed change through the pipeline. The open internet is not reachable from the server. Logs are kept off the server.</desc>
+  <desc id="laptop-server-desc">The laptop holds an editor window, a browser and an SSH client, with no standing checkout and no long-lived credentials. It connects through single sign-on with a hardware key, a short-lived SSH certificate and one logged bastion to the development server, and the SSH session and the editor's connection carry data in both directions. Engineers inspect live customer records in a separate browser data broker under a temporary grant outside the server. The server holds the working checkout, toolchain, running test services and interactive coding agents; the engineer has sudo inside the VM, with no cloud instance role and outbound rules enforced outside the VM. Six mediated exits handle outbound needs: a package and web proxy that logs human HTTPS traffic or enforces allowlists and package mirrors for strict and agent tiers, hosted documentation search for agents, a session-bound model proxy, a tool gateway, internal-only DNS and the code host. Pushing reviewed code to the code host triggers the deployment pipeline, which holds the sole credentials to deploy to production. Logs from the bastion, code host, proxies, gateway and broker are stored off the server, while production networks, peer developer VMs and unapproved hosts are unreachable.</desc>
   <g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
     <rect x="0" y="0" width="1000" height="850" rx="0" fill="#fcfcfb" stroke="none" stroke-width="1.5"/>
     <text x="32" y="46" font-size="26" fill="#0b0b0b" font-weight="700" text-anchor="start">The laptop, the development server and its exits</text>
-    <text x="32" y="76" font-size="17" fill="#52514e" font-weight="400" text-anchor="start">The engineer has root on the server; the boundary around it does the restricting.</text>
-    <rect x="32" y="112" width="250" height="214" rx="8" fill="#fcfcfb" stroke="#d9d8d2" stroke-width="1.5"/>
+    <text x="32" y="76" font-size="17" fill="#52514e" font-weight="400" text-anchor="start">Engineers hold root inside the VM, while cloud rules block production and govern outbound exits.</text>
+    <rect x="32" y="112" width="250" height="224" rx="8" fill="#fcfcfb" stroke="#d9d8d2" stroke-width="1.5"/>
 <text x="46" y="142" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">Laptop</text>
 <text x="46" y="168.1" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Editor window</text>
-<text x="46" y="191.29999999999998" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Browser, open to the web</text>
-<text x="46" y="214.49999999999997" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">ssh client</text>
-<text x="46" y="237.69999999999996" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">No checkout</text>
-<text x="46" y="260.9" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">No long-lived credentials</text>
-<rect x="316" y="112" width="236" height="214" rx="8" fill="#f3f2ee" stroke="#52514e" stroke-width="1.5"/>
+<text x="46" y="191.29999999999998" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Browser (web and data broker)</text>
+<text x="46" y="214.49999999999997" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">SSH client (no agent</text>
+<text x="46" y="232.69999999999996" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">forwarding)</text>
+<text x="46" y="255.89999999999998" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">No standing checkout</text>
+<text x="46" y="279.09999999999997" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">No long-lived credentials</text>
+<rect x="316" y="112" width="236" height="224" rx="8" fill="#f3f2ee" stroke="#52514e" stroke-width="1.5"/>
 <text x="330" y="142" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">Getting in</text>
 <text x="330" y="168.1" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Single sign-on</text>
 <text x="330" y="191.29999999999998" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Hardware key, touched</text>
-<text x="330" y="214.49999999999997" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Short-lived ssh certificate</text>
+<text x="330" y="214.49999999999997" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Short-lived SSH certificate</text>
 <text x="330" y="237.69999999999996" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">One logged bastion</text>
-<line x1="286" y1="202" x2="312" y2="202" stroke="#52514e" stroke-width="2" stroke-linecap="round"/><path d="M 304.8 198.5 L 312 202 L 304.8 205.5" fill="none" stroke="#52514e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="312" y1="236" x2="286" y2="236" stroke="#52514e" stroke-width="2" stroke-linecap="round"/><path d="M 293.2 239.5 L 286 236 L 293.2 232.5" fill="none" stroke="#52514e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="556" y1="202" x2="582" y2="202" stroke="#52514e" stroke-width="2" stroke-linecap="round"/><path d="M 574.8 198.5 L 582 202 L 574.8 205.5" fill="none" stroke="#52514e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="582" y1="236" x2="556" y2="236" stroke="#52514e" stroke-width="2" stroke-linecap="round"/><path d="M 563.2 239.5 L 556 236 L 563.2 232.5" fill="none" stroke="#52514e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="586" y="112" width="382" height="214" rx="8" fill="#e6f0fb" stroke="#2a78d6" stroke-width="1.5"/>
+<line x1="286" y1="206" x2="312" y2="206" stroke="#52514e" stroke-width="2" stroke-linecap="round"/><path d="M 304.8 202.5 L 312 206 L 304.8 209.5" fill="none" stroke="#52514e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="312" y1="240" x2="286" y2="240" stroke="#52514e" stroke-width="2" stroke-linecap="round"/><path d="M 293.2 243.5 L 286 240 L 293.2 236.5" fill="none" stroke="#52514e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="556" y1="206" x2="582" y2="206" stroke="#52514e" stroke-width="2" stroke-linecap="round"/><path d="M 574.8 202.5 L 582 206 L 574.8 209.5" fill="none" stroke="#52514e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="582" y1="240" x2="556" y2="240" stroke="#52514e" stroke-width="2" stroke-linecap="round"/><path d="M 563.2 243.5 L 556 240 L 563.2 236.5" fill="none" stroke="#52514e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="586" y="112" width="382" height="224" rx="8" fill="#e6f0fb" stroke="#2a78d6" stroke-width="1.5"/>
 <text x="600" y="142" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">Development server</text>
-<text x="600" y="168.1" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">The only checkout, and the toolchain</text>
-<text x="600" y="191.29999999999998" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Builds, tests, running services</text>
-<text x="600" y="214.49999999999997" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Attended agents</text>
-<text x="600" y="237.69999999999996" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Engineer has root</text>
-<text x="600" y="260.9" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Disk on a volume that outlives the machine</text>
-<text x="600" y="284.09999999999997" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Outbound traffic denied by default, enforced</text>
-<text x="600" y="302.29999999999995" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">outside the machine</text>
-<text x="32" y="352" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">The ssh session and the editor's connection carry data in both directions.</text>
-<text x="32" y="404" font-size="13" fill="#52514e" font-weight="700" text-anchor="start">THE SERVER'S EIGHT EXITS, EACH THROUGH A SERVICE THE ENGINEER DOES NOT ADMINISTER</text>
-<rect x="32" y="418" width="225" height="118" rx="8" fill="#e6f0fb" stroke="#2a78d6" stroke-width="1.5"/>
-<text x="46" y="448" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">Package proxy</text>
-<text x="46" y="474.1" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Fetches packages and</text>
-<text x="46" y="492.3" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">public source itself</text>
-<rect x="269" y="418" width="225" height="118" rx="8" fill="#e6f0fb" stroke="#2a78d6" stroke-width="1.5"/>
-<text x="283" y="448" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">Hosted search and</text>
-<text x="283" y="470.1" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">fetch tool</text>
-<text x="283" y="496.2" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Public pages for agents;</text>
-<text x="283" y="514.4" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">queries logged</text>
-<rect x="506" y="418" width="225" height="118" rx="8" fill="#e6f0fb" stroke="#2a78d6" stroke-width="1.5"/>
-<text x="520" y="448" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">Gateway</text>
-<text x="520" y="474.1" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Wiki, tracker, chat, code</text>
-<text x="520" y="492.3" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">search; holds the</text>
-<text x="520" y="510.5" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">credentials</text>
-<rect x="743" y="418" width="225" height="118" rx="8" fill="#e6f0fb" stroke="#2a78d6" stroke-width="1.5"/>
-<text x="757" y="448" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">Broker</text>
-<text x="757" y="474.1" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Read-only, sanitized</text>
-<text x="757" y="492.3" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">replica; a login each;</text>
-<text x="757" y="510.5" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">grants expire</text>
-<rect x="32" y="548" width="225" height="118" rx="8" fill="#e6f0fb" stroke="#2a78d6" stroke-width="1.5"/>
-<text x="46" y="578" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">Model endpoint</text>
-<text x="46" y="604.1" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Through a proxy that holds</text>
-<text x="46" y="622.3000000000001" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">the key</text>
-<rect x="269" y="548" width="225" height="118" rx="8" fill="#e6f0fb" stroke="#2a78d6" stroke-width="1.5"/>
-<text x="283" y="578" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">Editor downloads</text>
-<text x="283" y="604.1" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Server component and</text>
-<text x="283" y="622.3000000000001" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">approved extensions</text>
-<rect x="506" y="548" width="225" height="118" rx="8" fill="#e6f0fb" stroke="#2a78d6" stroke-width="1.5"/>
-<text x="520" y="578" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">Own code host</text>
-<text x="520" y="604.1" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Pushes only to the</text>
-<text x="520" y="622.3000000000001" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">organization's own host</text>
-<rect x="743" y="548" width="225" height="118" rx="8" fill="#e6f0fb" stroke="#2a78d6" stroke-width="1.5"/>
-<text x="757" y="578" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">Build and deployment</text>
-<text x="757" y="600.1" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">pipeline</text>
-<text x="757" y="626.2" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">The only route to</text>
-<text x="757" y="644.4000000000001" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">production</text>
-<line x1="855.5" y1="670" x2="855.5" y2="696" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/><path d="M 859.0 688.8 L 855.5 696 L 852.0 688.8" fill="none" stroke="#eb6834" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="32" y="716" font-size="13" fill="#52514e" font-weight="700" text-anchor="start">KEPT OFF THE SERVER</text>
-<rect x="32" y="730" width="304" height="96" rx="8" fill="#f3f2ee" stroke="#52514e" stroke-width="1.5"/>
-<text x="46" y="760" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">Logs</text>
-<text x="46" y="786.1" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">From the bastion, the proxy, the</text>
-<text x="46" y="804.3000000000001" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">gateway and the broker</text>
-<text x="348" y="716" font-size="13" fill="#52514e" font-weight="700" text-anchor="start">NOT REACHABLE</text>
-<rect x="348" y="730" width="304" height="96" rx="8" fill="#fdece5" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
-<text x="362" y="760" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">The open internet</text>
-<text x="362" y="786.1" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Arbitrary destinations, in either</text>
-<text x="362" y="804.3000000000001" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">direction</text>
-<text x="664" y="716" font-size="13" fill="#52514e" font-weight="700" text-anchor="start">REACHED ONLY THROUGH THE PIPELINE</text>
-<rect x="664" y="730" width="304" height="96" rx="8" fill="#fdece5" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
-<text x="678" y="760" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">Production</text>
-<text x="678" y="786.1" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">By a reviewed change; no production</text>
-<text x="678" y="804.3000000000001" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">credentials on the server</text>
+<text x="600" y="168.1" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Working checkout and toolchain</text>
+<text x="600" y="191.29999999999998" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Builds, tests and local test services</text>
+<text x="600" y="214.49999999999997" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Interactive agents</text>
+<text x="600" y="237.69999999999996" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Engineer has sudo; no cloud IAM role</text>
+<text x="600" y="260.9" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Persistent disk detached from compute</text>
+<text x="600" y="284.09999999999997" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Outbound rules enforced outside the VM</text>
+<text x="32" y="362" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">The SSH session and editor channel carry files in both directions; VS Code can copy updates over SSH.</text>
+<text x="32" y="383" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Live customer records stay in a browser data broker under a temporary grant, outside the server.</text>
+<text x="32" y="410" font-size="13" fill="#52514e" font-weight="700" text-anchor="start">SIX MEDIATED EXITS ENFORCED OUTSIDE THE VIRTUAL MACHINE</text>
+<rect x="32" y="424" width="304" height="104" rx="8" fill="#e6f0fb" stroke="#2a78d6" stroke-width="1.5"/>
+<text x="46" y="454" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">Package and web proxy</text>
+<text x="46" y="480.1" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Logs or allowlists HTTPS; mirrors</text>
+<text x="46" y="498.3" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">packages in strict tiers</text>
+<rect x="348" y="424" width="304" height="104" rx="8" fill="#e6f0fb" stroke="#2a78d6" stroke-width="1.5"/>
+<text x="362" y="454" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">Documentation search</text>
+<text x="362" y="480.1" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Queries a pre-built index off the</text>
+<text x="362" y="498.3" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">server for agents</text>
+<rect x="664" y="424" width="304" height="104" rx="8" fill="#e6f0fb" stroke="#2a78d6" stroke-width="1.5"/>
+<text x="678" y="454" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">Model proxy</text>
+<text x="678" y="480.1" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Injects provider API keys and checks</text>
+<text x="678" y="498.3" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">session tokens</text>
+<rect x="32" y="540" width="304" height="104" rx="8" fill="#e6f0fb" stroke="#2a78d6" stroke-width="1.5"/>
+<text x="46" y="570" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">Tool gateway</text>
+<text x="46" y="596.1" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Scopes tracker, wiki and chat</text>
+<text x="46" y="614.3000000000001" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">operations</text>
+<rect x="348" y="540" width="304" height="104" rx="8" fill="#e6f0fb" stroke="#2a78d6" stroke-width="1.5"/>
+<text x="362" y="570" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">Internal DNS</text>
+<text x="362" y="596.1" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Resolves internal zones; proxy</text>
+<text x="362" y="614.3000000000001" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">handles external names</text>
+<rect x="664" y="540" width="304" height="104" rx="8" fill="#e6f0fb" stroke="#2a78d6" stroke-width="1.5"/>
+<text x="678" y="570" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">Code host</text>
+<text x="678" y="596.1" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Accepts pushes only to authorized</text>
+<text x="678" y="614.3000000000001" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">repositories</text>
+<line x1="816" y1="650" x2="816" y2="712" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/><path d="M 819.5 704.8 L 816 712 L 812.5 704.8" fill="none" stroke="#eb6834" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="828" y="686" font-size="13" fill="#eb6834" font-weight="700" text-anchor="start">Reviewed revision</text>
+<text x="32" y="704" font-size="13" fill="#52514e" font-weight="700" text-anchor="start">KEPT OFF THE SERVER</text>
+<rect x="32" y="718" width="304" height="108" rx="8" fill="#f3f2ee" stroke="#52514e" stroke-width="1.5"/>
+<text x="46" y="748" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">Logs</text>
+<text x="46" y="774.1" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Bastion, code host, proxies, tool</text>
+<text x="46" y="792.3000000000001" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">gateway and data broker</text>
+<text x="348" y="704" font-size="13" fill="#52514e" font-weight="700" text-anchor="start">NOT REACHABLE</text>
+<rect x="348" y="718" width="304" height="108" rx="8" fill="#fdece5" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="362" y="748" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">Production and peer VMs</text>
+<text x="362" y="774.1" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Production networks, peer workspaces</text>
+<text x="362" y="792.3000000000001" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">and unapproved hosts</text>
+<text x="664" y="704" font-size="13" fill="#52514e" font-weight="700" text-anchor="start">PIPELINE ONLY</text>
+<rect x="664" y="718" width="304" height="108" rx="8" fill="#fdece5" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="678" y="748" font-size="17" fill="#0b0b0b" font-weight="700" text-anchor="start">Deployment and production</text>
+<text x="678" y="774.1" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">CI pipeline deploys reviewed commits</text>
+<text x="678" y="792.3000000000001" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">with its own credentials</text>
     
   </g>
 </svg>
